@@ -262,8 +262,13 @@
     gap: 60px;
 }
 
-/* Distribute available space between the two sections */
-.about-text,
+/* Allocate more space to the professional background */
+.about-text {
+    flex: 2;
+    min-width: 0;
+}
+
+/* Allocate less space to education and technical skills */
 .about-details {
     flex: 1;
     min-width: 0;
