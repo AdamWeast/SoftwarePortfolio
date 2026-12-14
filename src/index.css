@@ -38,9 +38,9 @@
 
 /* ===== DOCUMENT LAYOUT ===== */
 
-/* Prevent layout shifts between pages */
+/* Maintain consistent page width across all routes */
 html {
-    scrollbar-gutter: stable;
+    overflow-y: scroll;
 }
 
 /* Reset default document spacing and ensure full height */
