@@ -1,0 +1,586 @@
+/* ===== APPLICATION LAYOUT ===== */
+
+/* Arrange the navigation bar, page content, and footer vertically */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+/* ===== GLOBAL PAGE CONTAINER ===== */
+
+/* Establish a consistent content width and spacing across pages */
+.page-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+/* Shared page heading */
+.page-title {
+    color: var(--color-text);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+/* Shared introductory text */
+.about-intro,
+.projects-intro,
+.contact-intro {
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    max-width: 800px;
+    margin-bottom: 40px;
+}
+
+
+/* ===== NAVIGATION BAR ===== */
+
+/* Main navigation container */
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 40px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Navigation branding */
+.nav-logo {
+    color: var(--color-accent-light);
+    font-size: 1.375rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Navigation branding hover state */
+.nav-logo:hover {
+    color: var(--color-text);
+}
+
+/* Navigation links container */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== NAVIGATION BAR ===== */
+
+/* Main navigation container */
+.nav-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 40px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Navigation branding */
+.nav-logo {
+    justify-self: start;
+    color: var(--color-accent-light);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Navigation branding hover state */
+.nav-logo:hover {
+    color: var(--color-text);
+}
+
+/* Centered navigation links */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Individual navigation links */
+.nav-item a {
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Navigation link hover state */
+.nav-item a:hover {
+    color: var(--color-accent-light);
+}
+
+/* Highlight the currently active navigation link */
+.nav-item a.active {
+    color: var(--color-accent-light);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+
+/* ===== HOME PAGE ===== */
+
+/* Arrange the introductory content and portrait */
+.hero-section {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+}
+
+/* Main introductory content */
+.hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Introductory subtitle */
+.subtitle {
+    color: var(--color-accent-light);
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+/* Main hero heading */
+.hero-title {
+    color: var(--color-text);
+    font-size: 3rem;
+    margin: 20px 0;
+}
+
+/* Highlight important text */
+.highlight {
+    color: var(--color-accent-light);
+}
+
+/* Introductory description */
+.hero-text {
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+
+/* ===== HERO BUTTONS ===== */
+
+/* Arrange call-to-action buttons */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Shared primary action styling */
+.cta-button,
+.submit-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: var(--color-accent-hover);
+    color: var(--color-text);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Primary action hover state */
+.cta-button:hover,
+.submit-button:hover {
+    background-color: var(--color-accent-light);
+    color: var(--color-background);
+    opacity: 1;
+}
+
+
+/* ===== HERO IMAGE ===== */
+
+/* Portrait container */
+.hero-image {
+    flex-shrink: 0;
+    width: 300px;
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-accent);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Placeholder appearance when no portrait is available */
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        145deg,
+        var(--color-surface),
+        var(--color-background)
+    );
+}
+
+/* Scale the portrait to fit its container */
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ===== ABOUT PAGE ===== */
+
+/* Arrange background information and technical details */
+.about-section {
+    display: flex;
+    gap: 60px;
+}
+
+/* Distribute available space between the two sections */
+.about-text,
+.about-details {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Section headings */
+.about-text h2,
+.about-details h2 {
+    color: var(--color-accent-light);
+    margin-bottom: 16px;
+}
+
+/* Background information and list content */
+.about-text p,
+.about-details p,
+.about-details li {
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* Technical skills and experience lists */
+.about-details ul {
+    list-style-type: square;
+    padding-left: 24px;
+    margin-bottom: 30px;
+}
+
+
+/* ===== PROJECTS PAGE ===== */
+
+/* Automatically arrange project cards based on available width */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 24px;
+}
+
+/* Individual project card */
+.project-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* Project card interaction */
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+}
+
+/* Project heading */
+.project-card h2 {
+    color: var(--color-text);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+/* Project description */
+.project-card p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Project navigation link */
+.project-link {
+    color: var(--color-accent-light);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Project link interaction */
+.project-link:hover {
+    color: var(--color-text);
+}
+
+
+/* ===== PROJECT MEDIA ===== */
+
+/* Arrange multiple media cards vertically */
+.media-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 850px;
+}
+
+/* Individual media card */
+.media-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Maintain a consistent widescreen media ratio */
+.media-player {
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-background);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* Embedded media player */
+.media-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Clickable media preview */
+.media-preview {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background);
+    color: var(--color-accent-light);
+    font-size: 1.25rem;
+}
+
+/* Media preview interaction */
+.media-preview:hover {
+    background-color: var(--color-border);
+    opacity: 1;
+}
+
+/* Media heading */
+.media-card h3 {
+    margin-bottom: 12px;
+}
+
+
+/* ===== RESPONSIVE PROJECT LAYOUT ===== */
+
+@media (max-width: 700px) {
+
+    /* Display one project per row on smaller screens */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduce media card spacing */
+    .media-card {
+        padding: 16px;
+    }
+}
+
+
+/* ===== CONTACT PAGE ===== */
+
+/* Arrange available contact methods */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 320px), 1fr)
+    );
+    gap: 24px;
+    max-width: 900px;
+}
+
+/* Individual contact method */
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+/* Contact card interaction */
+.contact-card:hover {
+    border-color: var(--color-accent-light);
+}
+
+/* Contact method heading */
+.contact-card h2 {
+    color: var(--color-accent-light);
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+/* Contact method description */
+.contact-card p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* Align contact buttons consistently */
+.contact-card .cta-button {
+    margin-top: auto;
+}
+
+
+/* ===== GLOBAL FOOTER ===== */
+
+/* Position the footer at the bottom of short pages */
+.footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 24px 20px;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+/* Remove default paragraph spacing within the footer */
+.footer p {
+    margin: 0;
+}
+
+
+/* ===== RESPONSIVE DESIGN: TABLETS ===== */
+
+@media (max-width: 900px) {
+
+    /* Reduce global page spacing */
+    .page-container {
+        padding: 40px 24px;
+    }
+
+    /* Stack hero content vertically */
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+        padding: 60px 24px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 260px;
+    }
+
+    /* Stack About page sections vertically */
+    .about-section {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+
+/* ===== RESPONSIVE DESIGN: MOBILE ===== */
+
+@media (max-width: 600px) {
+
+    /* Stack branding and navigation links */
+    .nav-bar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    /* Reduce page spacing */
+    .page-container {
+        padding: 32px 20px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    /* Adjust hero content for smaller screens */
+    .hero-section {
+        padding: 40px 20px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-image {
+        width: 220px;
+    }
+
+    /* Reduce project card spacing */
+    .project-card {
+        padding: 20px;
+    }
+}
+
+
+/* ===== ACCESSIBILITY ===== */
+
+/* Respect user preferences for reduced animation */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

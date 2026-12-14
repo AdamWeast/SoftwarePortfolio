@@ -1,0 +1,163 @@
+/* ===== GLOBAL THEME AND BASE SETTINGS ===== */
+
+:root {
+    /* Primary color palette */
+    --color-background: #0B1120;
+    --color-text: #E2E8F0;
+    --color-accent: #2563EB;
+
+    /* Supporting color palette */
+    --color-surface: #162238;
+    --color-text-muted: #94A3B8;
+    --color-border: #334155;
+    --color-accent-light: #60A5FA;
+    --color-accent-hover: #1D4ED8;
+
+    /* Typography */
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    /* Default appearance */
+    color-scheme: dark;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+
+/* ===== GLOBAL BOX MODEL ===== */
+
+/* Include padding and borders within element dimensions */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+/* ===== DOCUMENT LAYOUT ===== */
+
+/* Prevent layout shifts between pages */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* Reset default document spacing and ensure full height */
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Establish minimum document dimensions */
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+
+/* ===== GLOBAL TYPOGRAPHY ===== */
+
+/* Establish consistent heading weights and spacing */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+}
+
+/* Heading size hierarchy */
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+h5 {
+    font-size: 1.125rem;
+}
+
+h6 {
+    font-size: 1rem;
+}
+
+/* Default paragraph spacing */
+p {
+    margin: 0 0 1rem;
+}
+
+
+/* ===== GLOBAL LINK STYLING ===== */
+
+/* Default appearance of hyperlinks */
+a {
+    color: var(--color-accent-light);
+    font-weight: 500;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+/* Link hover state */
+a:hover {
+    color: var(--color-text);
+}
+
+
+/* ===== GLOBAL BUTTON STYLING ===== */
+
+/* Default appearance of HTML buttons */
+button {
+    background-color: var(--color-accent-hover);
+    color: var(--color-text);
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Button hover state */
+button:hover {
+    background-color: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+    color: var(--color-background);
+}
+
+/* Button pressed state */
+button:active {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+
+/* ===== KEYBOARD ACCESSIBILITY ===== */
+
+/* Provide a visible outline for keyboard navigation */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-accent-light);
+    outline-offset: 4px;
+}
