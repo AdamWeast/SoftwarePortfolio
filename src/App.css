@@ -256,6 +256,12 @@
 
 /* ===== ABOUT PAGE ===== */
 
+/* Allow the About introduction to span both content columns */
+.about-intro {
+    max-width: none;
+    width: 100%;
+}
+
 /* Arrange background information and technical details */
 .about-section {
     display: flex;
