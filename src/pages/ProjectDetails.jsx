@@ -52,25 +52,34 @@ function ProjectDetails() {
                 <p className="projects-intro">
                     {project.description}
                 </p>
-
-                {/* Technologies used */}
-                <div className="technology-list">
-                    {project.technologies.map(technology => (
-                        <span
-                            key={technology}
-                            className="technology-tag"
-                        >
-                            {technology}
-                        </span>
-                    ))}
-                </div>
             </header>
 
-            {/* Optional technical implementation */}
-            {project.technicalDetails && (
+            {/* Technical implementation */}
+            {(project.technicalDetails || project.technologies.length > 0) && (
                 <section className="project-section">
                     <h2>Technical Implementation</h2>
-                    <p>{project.technicalDetails}</p>
+
+                    {project.technicalDetails && (
+                        <p>{project.technicalDetails}</p>
+                    )}
+
+                    {/* Technologies and technical concepts */}
+                    {project.technologies.length > 0 && (
+                        <div className="technology-section">
+                            <h3>Technologies & Concepts</h3>
+
+                            <div className="technology-list">
+                                {project.technologies.map(technology => (
+                                    <span
+                                        key={technology}
+                                        className="technology-tag"
+                                    >
+                                        {technology}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </section>
             )}
 

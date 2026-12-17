@@ -7,18 +7,16 @@ function ProjectCard(props) {
     return (
         <article className="project-card">
 
-            {/* Project thumbnail */}
-            <div className="project-thumbnail">
-                {project.coverImage ? (
+            {/* Optional project thumbnail */}
+            {project.coverImage && (
+                <div className="project-thumbnail">
                     <img
                         src={project.coverImage}
                         alt={project.title}
                         loading="lazy"
                     />
-                ) : (
-                    <span>{project.title}</span>
-                )}
-            </div>
+                </div>
+            )}
 
             {/* Project information */}
             <p className="project-status">{project.status}</p>
@@ -26,18 +24,6 @@ function ProjectCard(props) {
             <h2>{project.title}</h2>
 
             <p>{project.summary}</p>
-
-            {/* Technologies used */}
-            <div className="technology-list">
-                {project.technologies.map(technology => (
-                    <span
-                        key={technology}
-                        className="technology-tag"
-                    >
-                        {technology}
-                    </span>
-                ))}
-            </div>
 
             {/* Navigate to the project's detail page */}
             <Link
